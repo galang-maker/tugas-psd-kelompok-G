@@ -1,120 +1,52 @@
 # Analisis dan Prediksi Customer Churn pada E-Commerce
 
-## Deskripsi Proyek
+## 1. Deskripsi Singkat Proyek
 
-Proyek ini bertujuan untuk menganalisis karakteristik pelanggan e-commerce dan membangun model prediksi *customer churn*, yaitu kondisi ketika pelanggan berhenti menggunakan layanan. Dataset yang digunakan adalah **E-Commerce Customer Churn** yang diperoleh dari Kaggle.
+Proyek ini membahas analisis dan prediksi *customer churn* pada platform e-commerce menggunakan metode *Machine Learning*. Tujuannya adalah mengidentifikasi pelanggan yang berpotensi berhenti menggunakan layanan. Metode yang digunakan yaitu Decision Tree dan Logistic Regression, dengan membandingkan hasil sebelum dan sesudah penerapan SMOTE untuk mengatasi ketidakseimbangan data.
 
-Dataset terdiri atas 3.941 observasi dan 11 variabel, yaitu 10 variabel prediktor dan 1 variabel target (`Churn`). Penelitian ini menggunakan dua algoritma klasifikasi, yaitu **Decision Tree** dan **Logistic Regression**. Kedua algoritma diuji sebelum dan sesudah penerapan SMOTE untuk menangani ketidakseimbangan kelas.
+## 2. Anggota Kelompok
 
-Evaluasi model dilakukan menggunakan metrik Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix.
+1. Khalisha Lidya Paramitha — K1D025010
+2. Galang Rizqi Utomo — K1D025015
+3. Syahsiya Kamila — K1D025025
+4. Rosa Alifah — K1D025028
 
-## Anggota Kelompok
-
-Kelompok G:
-
-| No. | Nama Anggota | NIM |
-|---|---|---|
-| 1 | Khalisha Lidya Paramitha | K1D025010 |
-| 2 | Galang Rizqi Utomo | K1D025015 |
-| 3 | Syahsiya Kamila | K1D025025 |
-| 4 | Rosa Alifah | K1D025028 |
-
-## Struktur Repositori
+## 3. Struktur Repository
 
 ```text
-.
+├── KelompokG_PPT.pdf
+├── Laporan_Akhir_PSD_G
+├── Pemrograman Phyton.ipynb
 ├── README.md
-├── data/
-│   └── data_ecommerce_customer_churn.csv
-├── notebooks/
-│   └── analisis_customer_churn.ipynb
-└── laporan/
-    └── Laporan_Kelompok_G_final.pdf
+└── data_ecommerce_customer_churn (2).csv
 ```
 
 Keterangan:
-- `README.md`: Berisi informasi dan petunjuk penggunaan proyek.
-- `data/`: Folder penyimpanan dataset.
-- `notebooks/`: Folder penyimpanan notebook analisis.
-- `laporan/`: Folder penyimpanan laporan akhir proyek.
+- **KelompokG_PPT.pdf**: File presentasi proyek.
+- **Laporan_Akhir_PSD_G**: Dokumen laporan akhir proyek.
+- **Pemrograman Phyton.ipynb**: Notebook yang berisi proses analisis data dan pemodelan.
+- **README.md**: Dokumentasi proyek.
+- **data_ecommerce_customer_churn (2).csv**: Dataset yang digunakan dalam proyek.
 
-## Dataset
+## 4. Petunjuk Menjalankan Notebook
 
-Dataset yang digunakan adalah **E-Commerce Customer Churn** yang diperoleh dari Kaggle dengan nama file:
+Notebook dijalankan menggunakan Google Colab dengan langkah-langkah berikut:
 
-`data_ecommerce_customer_churn.csv`
+1. Buka repository GitHub dan pilih file **Pemrograman Phyton.ipynb**.
+2. Unduh notebook atau buka menggunakan Google Colab.
+3. Pastikan file dataset **data_ecommerce_customer_churn (2).csv** sudah tersedia.
+4. Jika menggunakan Google Colab, unggah dataset melalui menu Files atau jalankan kode berikut:
 
-Dataset memiliki 3.941 observasi dan 11 variabel. Variabel target `Churn` terdiri dari dua kategori:
-- 0: Pelanggan tidak mengalami churn.
-- 1: Pelanggan mengalami churn.
+   ```python
+   from google.colab import files
+   uploaded = files.upload()
+   ```
 
-Distribusi kelas awal terdiri atas 3.267 pelanggan tidak churn (82,9%) dan 674 pelanggan churn (17,1%).
+5. Pastikan library yang dibutuhkan sudah tersedia. Jika belum, jalankan:
 
-## Teknologi dan Library
+   ```python
+   !pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn
+   ```
 
-Proyek ini menggunakan:
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Imbalanced-learn
-
-## Petunjuk Menjalankan Notebook
-
-Berikut langkah-langkah menjalankan notebook:
-
-1. Buka Google Colab melalui https://colab.research.google.com/.
-2. Pilih menu **File → Upload notebook**.
-3. Unggah file notebook dari folder `notebooks/`.
-4. Siapkan dataset `data_ecommerce_customer_churn.csv`.
-5. Jalankan setiap sel kode secara berurutan dari atas ke bawah.
-6. Jika diminta mengunggah dataset, pilih file CSV yang telah disiapkan.
-7. Tunggu proses pengolahan data, pemodelan, dan evaluasi hingga selesai.
-8. Amati hasil visualisasi dan evaluasi model yang ditampilkan pada notebook.
-
-Jika library belum tersedia, jalankan perintah berikut:
-
-```python
-!pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn
-```
-
-## Tahapan Analisis
-
-Tahapan yang dilakukan dalam proyek ini meliputi:
-
-1. Mengimpor library Python.
-2. Memuat dataset.
-3. Melakukan eksplorasi dan pemeriksaan data.
-4. Melakukan pembersihan data.
-5. Menangani missing value.
-6. Melakukan transformasi variabel kategorikal dan numerik.
-7. Membagi data menjadi data latih dan data uji.
-8. Menangani ketidakseimbangan kelas menggunakan SMOTE.
-9. Membangun model Decision Tree dan Logistic Regression.
-10. Melakukan evaluasi dan membandingkan performa model.
-
-## Ringkasan Hasil
-
-Hasil evaluasi keempat model pada data uji adalah sebagai berikut:
-
-| Model | Accuracy | Precision | Recall | F1-Score |
-|---|---:|---:|---:|---:|
-| Decision Tree sebelum SMOTE | 0,885 | 0,711 | 0,505 | 0,590 |
-| Decision Tree sesudah SMOTE | 0,844 | 0,516 | 0,766 | 0,617 |
-| Logistic Regression sebelum SMOTE | 0,891 | 0,731 | 0,533 | 0,616 |
-| Logistic Regression sesudah SMOTE | 0,757 | 0,390 | 0,860 | 0,536 |
-
-Berdasarkan hasil evaluasi, Decision Tree sesudah SMOTE menghasilkan F1-Score tertinggi sebesar 0,617. Sementara itu, Logistic Regression sesudah SMOTE menghasilkan Recall tertinggi sebesar 0,860. Adapun Logistic Regression sebelum SMOTE memperoleh Accuracy tertinggi sebesar 0,891.
-
-Dengan demikian, pemilihan model terbaik disesuaikan dengan tujuan prediksi, apakah lebih mengutamakan ketepatan prediksi atau kemampuan mendeteksi pelanggan yang berpotensi mengalami churn.
-
----
-
-**Kelompok G**  
-Program Studi Statistika  
-Fakultas Matematika dan Ilmu Pengetahuan Alam  
-Universitas Jenderal Soedirman  
-2026
+6. Jalankan seluruh *cell* notebook secara berurutan dari awal hingga akhir.
+7. Hasil analisis dan evaluasi model akan ditampilkan pada notebook.
